@@ -15,7 +15,7 @@ export default async function handler(
         const { body } = req.body;
         const { postId } = req.query;
 
-        if (!postId || typeof body !== 'string') {
+        if (typeof postId !== 'string' || typeof body !== 'string') {
             throw new Error('Invalid ID');
         }
 
