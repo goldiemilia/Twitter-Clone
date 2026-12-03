@@ -1,10 +1,10 @@
 import bcrypt from 'bcrypt';
-import NextAuth from 'next-auth';
+import NextAuth, { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import prisma from '../../../libs/prismadb'; 
 
-export default NextAuth({
+export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
   providers: [
     CredentialsProvider({
@@ -24,12 +24,12 @@ export default NextAuth({
           },
         });
 
-        if (!user || !user.hashedPassword) {
+        if (!user || !user.hashedpassword) {
             throw new Error('Invalid credentials');
         }
 
         const isCorrectPassword = await bcrypt.compare(
-          credentials.password, user.hashedPassword
+          credentials.password, user.hashedpassword
         );
 
         if (!isCorrectPassword) {
@@ -48,4 +48,6 @@ export default NextAuth({
     secret: process.env.NEXTAUTH_JWT_SECRET,
   },
   secret: process.env.NEXTAUTH_SECRET,
-});
+};
+
+export default NextAuth(authOptions);
